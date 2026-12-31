@@ -108,8 +108,8 @@ export default function ContactSection({ lang, t }) {
     setStatus('submitting');
 
     try {
-      if (CONTACT_CONFIG.formspreeEndpoint) {
-        const response = await fetch(CONTACT_CONFIG.formspreeEndpoint, {
+      if (CONTACT_CONFIG.formEndpoint) {
+        const response = await fetch(CONTACT_CONFIG.formEndpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -124,7 +124,8 @@ export default function ContactSection({ lang, t }) {
           }),
         });
 
-        if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        if (!response.ok || (data && data.code && data.code !== 200)) {
           throw new Error('Form submission failed');
         }
       } else {

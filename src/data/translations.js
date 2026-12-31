@@ -12,10 +12,9 @@ export const CONTACT_CONFIG = {
   linkedinUrl: 'https://www.linkedin.com/in/yousef-nubani-6497172b6/',
   linkedinLabel: 'linkedin.com/in/yousef-nubani',
   /**
-   * Optional Formspree endpoint for receiving real emails from the booking form.
-   * Example: 'https://formspree.io/f/yourFormId'
+   * Form submission endpoint (Formcarry / Formspree).
    */
-  formspreeEndpoint: null,
+  formEndpoint: 'https://formcarry.com/s/uhrvS7Oy9PM',
 };
 
 export const TRANSLATIONS = {

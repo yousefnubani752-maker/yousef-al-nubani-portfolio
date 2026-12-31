@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/photos/:path*",
+      "destination": "https://raw.githubusercontent.com/yousefnubani752-maker/yousef-al-nubani-portfolio/main/public/photos/:path*"
+    }
+  ]
+}
