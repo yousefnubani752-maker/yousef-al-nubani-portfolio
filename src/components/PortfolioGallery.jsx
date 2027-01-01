@@ -132,7 +132,7 @@ export default function PortfolioGallery({ lang, t }) {
   return (
     <section
       id="projects"
-      className="scroll-mt-20 border-t border-[#141414]/12 bg-[#CBDDD1] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-[#CBDDD1]/10 bg-[#0E100F] py-20 sm:py-28"
     >
       {/* Wide Spacious Container so photos breathe like v2 */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
@@ -140,12 +140,12 @@ export default function PortfolioGallery({ lang, t }) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-end gap-3">
-              <h2 className="font-poster-display text-6xl font-normal uppercase leading-none text-[#141414] sm:text-7xl">
+              <h2 className="font-poster-display text-6xl font-normal uppercase leading-none text-[#F4F7F4] sm:text-7xl">
                 {t.gallery.title}
               </h2>
-              <ArrowIcon className="mb-1.5 h-8 w-8 text-[#457D58] sm:h-10 sm:w-10" strokeWidth={2.2} />
+              <ArrowIcon className="mb-1.5 h-8 w-8 text-[#63A378] sm:h-10 sm:w-10" strokeWidth={2.2} />
             </div>
-            <p className="mt-3 text-sm text-[#141414]/75 sm:text-base">
+            <p className="mt-3 text-sm text-[#CBDDD1]/75 sm:text-base">
               {t.gallery.subtitle}
             </p>
           </div>
@@ -172,7 +172,7 @@ export default function PortfolioGallery({ lang, t }) {
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all active:scale-95 cursor-pointer ${
                       isActive
                         ? 'bg-[#457D58] text-[#F4F7F4] font-semibold shadow-md'
-                        : 'border border-[#141414]/25 bg-[#141414] text-[#CBDDD1] hover:border-[#457D58] hover:text-[#F4F7F4]'
+                        : 'border border-[#CBDDD1]/20 bg-[#161A18] text-[#CBDDD1] hover:border-[#457D58] hover:text-[#F4F7F4]'
                     }`}
                   >
                     <span>{t.gallery.filters[category]}</span>
@@ -191,7 +191,7 @@ export default function PortfolioGallery({ lang, t }) {
             </div>
 
             {/* Editorial vs Contact Sheet View Toggle */}
-            <div className="inline-flex items-center rounded-full border border-[#141414]/25 bg-[#141414] p-1">
+            <div className="inline-flex items-center rounded-full border border-[#CBDDD1]/20 bg-[#161A18] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode('editorial')}
@@ -223,7 +223,7 @@ export default function PortfolioGallery({ lang, t }) {
         </div>
 
         {/* Wide Rich Black Exhibition Frame with generous spacing */}
-        <div className="mt-10 rounded-2xl bg-[#141414] p-4 shadow-xl sm:p-7 lg:p-9">
+        <div className="mt-10 rounded-2xl border border-[#CBDDD1]/10 bg-[#151817] p-4 shadow-xl sm:p-7 lg:p-9">
           {filteredPhotos.length === 0 ? (
             <div className="py-16 text-center text-[#CBDDD1]/75">
               {t.gallery.emptyState}
@@ -286,10 +286,10 @@ export default function PortfolioGallery({ lang, t }) {
         <div className="mt-6 flex items-center gap-3">
           <span className="h-9 w-1 bg-[#457D58]" aria-hidden="true" />
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#141414]/65">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CBDDD1]/60">
               {t.gallery.categoryMetaLabel}
             </p>
-            <p className="text-base font-semibold text-[#141414]">
+            <p className="text-base font-semibold text-[#F4F7F4]">
               {t.gallery.filters[activeCategory]} ({filteredPhotos.length})
             </p>
           </div>

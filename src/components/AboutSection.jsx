@@ -23,24 +23,24 @@ export default function AboutSection({ lang, t }) {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-t border-[#141414]/12 bg-[#CBDDD1] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-[#CBDDD1]/10 bg-[#0E100F] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end gap-3">
-          <h2 className="font-poster-display text-6xl font-normal uppercase leading-none text-[#141414] sm:text-7xl">
+          <h2 className="font-poster-display text-6xl font-normal uppercase leading-none text-[#F4F7F4] sm:text-7xl">
             {t.about.title}
           </h2>
           <ArrowIcon className="mb-1.5 h-8 w-8 text-[#457D58] sm:h-10 sm:w-10" strokeWidth={2.2} />
         </div>
 
-        <div className="mt-8 max-w-3xl space-y-5 text-base leading-relaxed text-[#141414]/90 sm:text-lg">
+        <div className="mt-8 max-w-3xl space-y-5 text-base leading-relaxed text-[#CBDDD1]/90 sm:text-lg">
           <p>{t.about.bio1}</p>
           <p>{t.about.bio2}</p>
         </div>
 
         <div className="mt-16">
           <div className="flex items-end gap-3">
-            <h3 className="font-poster-display text-5xl font-normal uppercase leading-none text-[#141414] sm:text-6xl">
+            <h3 className="font-poster-display text-5xl font-normal uppercase leading-none text-[#F4F7F4] sm:text-6xl">
               {t.about.toolsTitle}
             </h3>
             <ArrowIcon className="mb-1 h-7 w-7 text-[#457D58] sm:h-8 sm:w-8" strokeWidth={2.2} />
@@ -54,7 +54,7 @@ export default function AboutSection({ lang, t }) {
                   key={tool.id}
                   className="group flex flex-col items-center text-center"
                 >
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full border-[3.5px] border-[#457D58] bg-[#141414] text-[#F4F7F4] transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#457D58] group-hover:border-[#141414] sm:h-24 sm:w-24">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full border-[3.5px] border-[#457D58] bg-[#161A18] text-[#F4F7F4] transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#457D58] group-hover:border-[#63A378] sm:h-24 sm:w-24">
                     <div className="flex flex-col items-center gap-1">
                       <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.8} />
                       <span className="font-poster-sub text-xs tracking-wider">
@@ -62,7 +62,7 @@ export default function AboutSection({ lang, t }) {
                       </span>
                     </div>
                   </div>
-                  <span className="mt-3 text-xs font-semibold text-[#141414]/90 sm:text-sm">
+                  <span className="mt-3 text-xs font-semibold text-[#CBDDD1]/90 sm:text-sm">
                     {tool.label}
                   </span>
                 </div>
@@ -70,7 +70,7 @@ export default function AboutSection({ lang, t }) {
             })}
           </div>
 
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-[#141414]/75 sm:text-base">
+          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-[#CBDDD1]/70 sm:text-base">
             {t.about.toolsNote}
           </p>
         </div>

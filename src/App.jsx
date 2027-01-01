@@ -75,7 +75,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#CBDDD1] text-[#141414]">
+    <div className="min-h-screen bg-[#0E100F] text-[#F4F7F4]">
       <CameraCursor />
       <Navbar
         lang={lang}

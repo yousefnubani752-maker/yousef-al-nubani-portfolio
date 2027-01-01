@@ -93,13 +93,13 @@ export default function CameraCursor() {
         <span
           className="absolute inset-0 rounded-full border-2"
           style={{
-            borderColor: hovering ? '#457D58' : '#141414',
+            borderColor: hovering ? '#63A378' : '#CBDDD1',
             backgroundColor: snapping
-              ? 'rgba(69, 125, 88, 0.28)'
+              ? 'rgba(69, 125, 88, 0.32)'
               : hovering
-                ? 'rgba(69, 125, 88, 0.14)'
-                : 'rgba(203, 221, 209, 0.12)',
-            boxShadow: '0 0 0 1px rgba(244, 247, 244, 0.6)',
+                ? 'rgba(69, 125, 88, 0.16)'
+                : 'rgba(203, 221, 209, 0.08)',
+            boxShadow: '0 0 0 1px rgba(14, 16, 15, 0.7)',
           }}
         />
         <span className="absolute -left-0.5 -top-0.5 h-2 w-2 border-l-2 border-t-2 border-[#457D58]" />

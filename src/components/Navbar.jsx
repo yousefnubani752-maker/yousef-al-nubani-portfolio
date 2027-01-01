@@ -34,8 +34,8 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled || menuOpen
-          ? 'bg-[#CBDDD1]/95 backdrop-blur-md border-b border-[#141414]/15'
-          : 'bg-[#CBDDD1]/85 backdrop-blur-sm'
+          ? 'bg-[#0E100F]/95 backdrop-blur-md border-b border-[#CBDDD1]/12'
+          : 'bg-[#0E100F]/85 backdrop-blur-sm'
       }`}
     >
       <nav
@@ -45,7 +45,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
         <a
           href="#home"
           onClick={handleLinkClick}
-          className="font-poster-sub text-lg tracking-wider text-[#141414] transition-colors hover:text-[#457D58] sm:text-xl"
+          className="font-poster-sub text-lg tracking-wider text-[#F4F7F4] transition-colors hover:text-[#63A378] sm:text-xl"
         >
           {t.brand.name}
         </a>
@@ -61,7 +61,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-[#457D58] text-[#F4F7F4] font-semibold'
-                    : 'text-[#141414]/85 hover:bg-[#141414]/10 hover:text-[#141414]'
+                    : 'text-[#CBDDD1]/85 hover:bg-[#F4F7F4]/10 hover:text-[#F4F7F4]'
                 }`}
               >
                 {item.label}
@@ -75,7 +75,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
             type="button"
             onClick={onToggleLang}
             aria-label={t.nav.langToggleAria}
-            className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#141414] bg-[#141414] px-3.5 py-1.5 text-xs font-medium text-[#CBDDD1] transition-colors hover:border-[#457D58] cursor-pointer"
+            className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#457D58]/50 bg-[#161A18] px-3.5 py-1.5 text-xs font-medium text-[#CBDDD1] transition-colors hover:border-[#63A378] cursor-pointer"
           >
             <span className={lang === 'en' ? 'font-bold text-[#63A378]' : 'text-[#CBDDD1]/65'}>
               EN
@@ -99,7 +99,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-[#141414]/15 bg-[#CBDDD1] px-5 pb-8 pt-4 md:hidden">
+        <div className="border-t border-[#CBDDD1]/12 bg-[#0E100F] px-5 pb-8 pt-4 md:hidden">
           <div className="flex flex-col space-y-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -111,7 +111,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
                   className={`rounded-full px-5 py-3 text-base font-medium transition-colors ${
                     isActive
                       ? 'bg-[#457D58] text-[#F4F7F4] font-semibold'
-                      : 'text-[#141414] hover:bg-[#141414]/10'
+                      : 'text-[#CBDDD1] hover:bg-[#F4F7F4]/10'
                   }`}
                 >
                   {item.label}

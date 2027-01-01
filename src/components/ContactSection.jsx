@@ -110,17 +110,17 @@ export default function ContactSection({ lang, t }) {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-[#141414]/12 bg-[#CBDDD1] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-[#CBDDD1]/10 bg-[#0E100F] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="font-poster-display text-6xl font-normal uppercase leading-[0.95] text-[#141414] sm:text-7xl md:text-8xl">
+            <h2 className="font-poster-display text-6xl font-normal uppercase leading-[0.95] text-[#F4F7F4] sm:text-7xl md:text-8xl">
               <span className="block">{t.contact.headlineLine1}</span>
-              <span className="block text-[#457D58]">{t.contact.headlineLine2}</span>
+              <span className="block text-[#63A378]">{t.contact.headlineLine2}</span>
             </h2>
 
-            <div className="mt-6 max-w-xl space-y-3 text-base leading-relaxed text-[#141414]/85 sm:text-lg">
+            <div className="mt-6 max-w-xl space-y-3 text-base leading-relaxed text-[#CBDDD1]/85 sm:text-lg">
               <p>{t.contact.intro1}</p>
               <p>{t.contact.intro2}</p>
             </div>
@@ -137,9 +137,9 @@ export default function ContactSection({ lang, t }) {
                       href={href}
                       target={external ? '_blank' : undefined}
                       rel={external ? 'noopener noreferrer' : undefined}
-                      className="group inline-flex items-center gap-3.5 text-base font-medium text-[#141414] transition-colors hover:text-[#457D58] sm:text-lg"
+                      className="group inline-flex items-center gap-3.5 text-base font-medium text-[#F4F7F4] transition-colors hover:text-[#63A378] sm:text-lg"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#141414] text-[#63A378] transition-all group-hover:scale-105 group-hover:bg-[#457D58] group-hover:text-[#F4F7F4]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#457D58]/40 bg-[#161A18] text-[#63A378] transition-all group-hover:scale-105 group-hover:bg-[#457D58] group-hover:text-[#F4F7F4]">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span dir={ltr ? 'ltr' : undefined} className="break-all">
@@ -147,8 +147,8 @@ export default function ContactSection({ lang, t }) {
                       </span>
                     </a>
                   ) : (
-                    <div className="inline-flex items-center gap-3.5 text-base font-medium text-[#141414] sm:text-lg">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#141414] text-[#63A378]">
+                    <div className="inline-flex items-center gap-3.5 text-base font-medium text-[#F4F7F4] sm:text-lg">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#457D58]/40 bg-[#161A18] text-[#63A378]">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span>{label}</span>
@@ -180,7 +180,7 @@ export default function ContactSection({ lang, t }) {
         </div>
 
         {/* Preserved Book a Session Form (Rich Black Card + Leaf Green Accents + Formcarry) */}
-        <div className="mt-16 rounded-2xl border border-[#141414] bg-[#141414] p-6 text-[#F4F7F4] shadow-xl sm:p-8 md:p-10">
+        <div className="mt-16 rounded-2xl border border-[#CBDDD1]/15 bg-[#151817] p-6 text-[#F4F7F4] shadow-xl sm:p-8 md:p-10">
           {status === 'success' ? (
             <div className="flex min-h-[260px] flex-col items-center justify-center text-center">
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#457D58] text-[#F4F7F4]">
