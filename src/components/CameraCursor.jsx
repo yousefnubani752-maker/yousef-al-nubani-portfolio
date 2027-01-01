@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * Custom desktop camera-shutter viewfinder cursor.
- * Shows an AF corner-bracket reticle + shutter button center dot,
- * expands on interactive targets, and snaps on click.
+ * Centered to the exact mouse pixel so small buttons and filter pills click accurately.
  * Automatically disabled on touch devices and prefers-reduced-motion.
  */
 export default function CameraCursor() {
@@ -69,29 +68,28 @@ export default function CameraCursor() {
 
   if (!enabled) return null;
 
-  const size = snapping ? 26 : hovering ? 46 : 36;
+  const size = snapping ? 24 : hovering ? 42 : 32;
 
   return (
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[100] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[100] will-change-transform"
       style={{
         opacity: visible ? 1 : 0,
         transition: 'opacity 150ms ease',
       }}
     >
-      {/* Viewfinder AF Frame + Shutter Button */}
+      {/* Single exact-center offset so click point === center dot */}
       <div
         className="relative flex items-center justify-center rounded-full"
         style={{
           width: `${size}px`,
           height: `${size}px`,
           transform: 'translate(-50%, -50%)',
-          transition: 'width 160ms ease, height 160ms ease',
+          transition: 'width 150ms ease, height 150ms ease',
         }}
       >
-        {/* Outer Shutter Ring */}
         <span
           className="absolute inset-0 rounded-full border-2"
           style={{
@@ -99,24 +97,20 @@ export default function CameraCursor() {
             backgroundColor: snapping
               ? 'rgba(69, 125, 88, 0.28)'
               : hovering
-                ? 'rgba(69, 125, 88, 0.12)'
-                : 'rgba(203, 221, 209, 0.15)',
-            boxShadow: '0 0 0 1px rgba(244, 247, 244, 0.55)',
+                ? 'rgba(69, 125, 88, 0.14)'
+                : 'rgba(203, 221, 209, 0.12)',
+            boxShadow: '0 0 0 1px rgba(244, 247, 244, 0.6)',
           }}
         />
-
-        {/* 4 Camera Viewfinder Corner Ticks */}
         <span className="absolute -left-0.5 -top-0.5 h-2 w-2 border-l-2 border-t-2 border-[#457D58]" />
         <span className="absolute -right-0.5 -top-0.5 h-2 w-2 border-r-2 border-t-2 border-[#457D58]" />
         <span className="absolute -bottom-0.5 -left-0.5 h-2 w-2 border-b-2 border-l-2 border-[#457D58]" />
         <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 border-b-2 border-r-2 border-[#457D58]" />
-
-        {/* Center Shutter Release Dot */}
         <span
-          className="rounded-full transition-transform duration-150"
+          className="rounded-full transition-transform duration-100"
           style={{
-            width: snapping ? '10px' : '6px',
-            height: snapping ? '10px' : '6px',
+            width: snapping ? '9px' : '5px',
+            height: snapping ? '9px' : '5px',
             backgroundColor: snapping ? '#F4F7F4' : '#457D58',
             boxShadow: '0 0 0 1.5px #141414',
           }}

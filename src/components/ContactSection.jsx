@@ -16,7 +16,7 @@ import { ABOUT_PORTRAIT_IMAGE } from '../data/photos';
 const INITIAL_FORM = {
   name: '',
   email: '',
-  shootType: 'food',
+  shootType: '',
   message: '',
 };
 
@@ -48,6 +48,7 @@ export default function ContactSection({ lang, t }) {
     if (!formData.name.trim()) nextErrors.name = t.contact.form.errors.name;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email.trim())) nextErrors.email = t.contact.form.errors.email;
+    if (!formData.shootType) nextErrors.shootType = t.contact.form.errors.shootType;
     if (formData.message.trim().length < 10) nextErrors.message = t.contact.form.errors.message;
     return nextErrors;
   };
@@ -270,13 +271,25 @@ export default function ContactSection({ lang, t }) {
                     id="contact-shoot-type"
                     value={formData.shootType}
                     onChange={handleChange('shootType')}
-                    className="mt-2 w-full rounded-xl border border-[#F4F7F4]/15 bg-[#1D1D1D] px-4 py-3 text-sm text-[#F4F7F4] transition-colors focus:border-[#457D58] focus:bg-[#242424] focus:outline-none"
+                    className={`mt-2 w-full rounded-xl border bg-[#1D1D1D] px-4 py-3 text-sm transition-colors focus:bg-[#242424] focus:outline-none ${
+                      formData.shootType ? 'text-[#F4F7F4]' : 'text-[#CBDDD1]/55'
+                    } ${
+                      errors.shootType
+                        ? 'border-red-400 focus:border-red-400'
+                        : 'border-[#F4F7F4]/15 focus:border-[#457D58]'
+                    }`}
                   >
+                    <option value="" disabled>
+                      {t.contact.form.shootTypePlaceholder}
+                    </option>
                     <option value="food">{t.contact.form.shootTypes.food}</option>
                     <option value="people">{t.contact.form.shootTypes.people}</option>
                     <option value="places">{t.contact.form.shootTypes.places}</option>
                     <option value="other">{t.contact.form.shootTypes.other}</option>
                   </select>
+                  {errors.shootType && (
+                    <p className="mt-1.5 text-xs font-medium text-red-400">{errors.shootType}</p>
+                  )}
                 </div>
 
                 <div>

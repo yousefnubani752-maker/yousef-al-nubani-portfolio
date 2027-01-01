@@ -9,14 +9,18 @@ function TiltPlate({ photo, plateCode, title, caption, eager, onOpen, openLabel 
   const cardRef = useRef(null);
   const [style, setStyle] = useState({});
   const [sheen, setSheen] = useState({ x: 50, y: 50 });
+  const [loaded, setLoaded] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const imgSrc = retryCount > 0 ? `${photo.imageUrl}?r=${retryCount}` : photo.imageUrl;
 
   const handlePointerMove = (e) => {
     if (e.pointerType !== 'mouse' || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * 10;
-    const rotateX = (0.5 - py) * 10;
+    const rotateY = (px - 0.5) * 9;
+    const rotateX = (0.5 - py) * 9;
     setStyle({
       transform: `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`,
     });
@@ -39,18 +43,32 @@ function TiltPlate({ photo, plateCode, title, caption, eager, onOpen, openLabel 
         onPointerLeave={handlePointerLeave}
         aria-label={`${title} — ${openLabel}`}
         style={style}
-        className="tilt-card group relative block w-full cursor-pointer overflow-hidden rounded-lg border border-[#F4F7F4]/12 bg-[#1B1B1B] text-start focus:outline-none focus:ring-2 focus:ring-[#457D58]"
+        className="tilt-card group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-[#F4F7F4]/12 bg-[#1B1B1B] text-start focus:outline-none focus:ring-2 focus:ring-[#457D58]"
       >
-        <div className="relative overflow-hidden bg-[#111111]">
+        <div className="relative min-h-[220px] overflow-hidden bg-[#111111]">
+          {!loaded && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 animate-pulse bg-[#1E1E1E]"
+            />
+          )}
           <img
-            src={photo.imageUrl}
+            src={imgSrc}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             alt={`${title} — ${caption}`}
-            className="block h-auto w-full"
+            onLoad={() => setLoaded(true)}
+            onError={() => {
+              if (retryCount < 2) {
+                window.setTimeout(() => setRetryCount((c) => c + 1), 600);
+              }
+            }}
+            className={`block h-auto w-full transition-opacity duration-500 ${
+              loaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
 
-          {/* Optical specular sheen following cursor (leaf-green tint) */}
+          {/* Optical specular sheen following cursor */}
           <div
             aria-hidden="true"
             className="tilt-sheen absolute inset-0"
@@ -61,7 +79,7 @@ function TiltPlate({ photo, plateCode, title, caption, eager, onOpen, openLabel 
 
           {/* Hover frame metadata overlay */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
             style={{
               background: 'linear-gradient(180deg, transparent 0%, rgba(14, 14, 14, 0.92) 100%)',
             }}
@@ -70,14 +88,13 @@ function TiltPlate({ photo, plateCode, title, caption, eager, onOpen, openLabel 
               <p className="text-sm font-semibold text-[#F4F7F4]">{title}</p>
               <p className="text-xs text-[#CBDDD1]/85">{caption}</p>
             </div>
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#457D58] bg-[#141414]/85 text-[#CBDDD1]">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#457D58] bg-[#141414]/85 text-[#CBDDD1]">
               <Expand size={14} aria-hidden="true" />
             </span>
           </div>
         </div>
 
-        {/* Bottom Plate Metadata Bar */}
-        <div className="flex items-baseline justify-between gap-4 border-t border-[#F4F7F4]/10 bg-[#1B1B1B] px-3.5 py-2.5">
+        <div className="flex items-baseline justify-between gap-4 border-t border-[#F4F7F4]/10 bg-[#1B1B1B] px-4 py-3">
           <span className="text-sm font-medium text-[#F4F7F4] transition-colors duration-200 group-hover:text-[#CBDDD1]">
             {title}
           </span>
@@ -117,8 +134,9 @@ export default function PortfolioGallery({ lang, t }) {
       id="projects"
       className="scroll-mt-20 border-t border-[#141414]/12 bg-[#CBDDD1] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Filters + Editorial/Sheet Switcher */}
+      {/* Wide Spacious Container so photos breathe like v2 */}
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        {/* Header + Filter Pills + View Switcher */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-end gap-3">
@@ -133,11 +151,11 @@ export default function PortfolioGallery({ lang, t }) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 lg:justify-end">
-            {/* Category Filter Pills */}
+            {/* Large, Crisp, Easy-to-Click Category Filter Pills */}
             <div
               role="tablist"
               aria-label={t.gallery.title}
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-2.5"
             >
               {CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -151,15 +169,15 @@ export default function PortfolioGallery({ lang, t }) {
                       setActiveCategory(category);
                       setLightboxIndex(null);
                     }}
-                    className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
+                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all active:scale-95 cursor-pointer ${
                       isActive
-                        ? 'bg-[#457D58] text-[#F4F7F4] font-semibold'
+                        ? 'bg-[#457D58] text-[#F4F7F4] font-semibold shadow-md'
                         : 'border border-[#141414]/25 bg-[#141414] text-[#CBDDD1] hover:border-[#457D58] hover:text-[#F4F7F4]'
                     }`}
                   >
                     <span>{t.gallery.filters[category]}</span>
                     <span
-                      className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] ${
+                      className={`rounded-full px-2 py-0.5 font-mono text-[11px] ${
                         isActive
                           ? 'bg-[#141414]/25 text-[#F4F7F4]'
                           : 'bg-[#F4F7F4]/10 text-[#63A378]'
@@ -172,13 +190,13 @@ export default function PortfolioGallery({ lang, t }) {
               })}
             </div>
 
-            {/* Editorial vs Contact Sheet View Toggle (from v2) */}
+            {/* Editorial vs Contact Sheet View Toggle */}
             <div className="inline-flex items-center rounded-full border border-[#141414]/25 bg-[#141414] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode('editorial')}
                 aria-pressed={viewMode === 'editorial'}
-                className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
                   viewMode === 'editorial'
                     ? 'bg-[#457D58] text-[#F4F7F4]'
                     : 'text-[#CBDDD1]/75 hover:text-[#F4F7F4]'
@@ -191,7 +209,7 @@ export default function PortfolioGallery({ lang, t }) {
                 type="button"
                 onClick={() => setViewMode('sheet')}
                 aria-pressed={viewMode === 'sheet'}
-                className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
                   viewMode === 'sheet'
                     ? 'bg-[#457D58] text-[#F4F7F4]'
                     : 'text-[#CBDDD1]/75 hover:text-[#F4F7F4]'
@@ -204,14 +222,13 @@ export default function PortfolioGallery({ lang, t }) {
           </div>
         </div>
 
-        {/* Rich Black Exhibition Frame (replacing white frame with black!) */}
-        <div className="mt-10 rounded-2xl bg-[#141414] p-4 shadow-xl sm:p-6 md:p-7">
+        {/* Wide Rich Black Exhibition Frame with generous spacing */}
+        <div className="mt-10 rounded-2xl bg-[#141414] p-4 shadow-xl sm:p-7 lg:p-9">
           {filteredPhotos.length === 0 ? (
             <div className="py-16 text-center text-[#CBDDD1]/75">
               {t.gallery.emptyState}
             </div>
           ) : viewMode === 'editorial' ? (
-            /* 3D Tilt Masonry Exhibition Layout */
             <div className="gallery-masonry">
               {filteredPhotos.map((photo, index) => (
                 <TiltPlate
@@ -220,15 +237,14 @@ export default function PortfolioGallery({ lang, t }) {
                   plateCode={String(index + 1).padStart(2, '0')}
                   title={lang === 'ar' ? photo.titleAr : photo.titleEn}
                   caption={lang === 'ar' ? photo.descriptionAr : photo.descriptionEn}
-                  eager={index < 4}
+                  eager={index < 6}
                   openLabel={t.gallery.viewImage}
                   onOpen={() => setLightboxIndex(index)}
                 />
               ))}
             </div>
           ) : (
-            /* Contact Sheet Compact Grid */
-            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {filteredPhotos.map((photo, index) => {
                 const title = lang === 'ar' ? photo.titleAr : photo.titleEn;
                 const plateCode = String(index + 1).padStart(2, '0');
@@ -238,7 +254,7 @@ export default function PortfolioGallery({ lang, t }) {
                     type="button"
                     onClick={() => setLightboxIndex(index)}
                     aria-label={`${title} — ${t.gallery.viewImage}`}
-                    className="group flex min-w-0 cursor-pointer flex-col rounded-lg border border-[#F4F7F4]/12 bg-[#1B1B1B] p-2 text-start transition-transform duration-200 hover:-translate-y-1 hover:border-[#457D58]"
+                    className="group flex min-w-0 cursor-pointer flex-col rounded-lg border border-[#F4F7F4]/12 bg-[#1B1B1B] p-2.5 text-start transition-transform duration-200 hover:-translate-y-1 hover:border-[#457D58]"
                   >
                     <div className="aspect-[4/5] w-full overflow-hidden rounded bg-[#0D0D0D]">
                       <img
@@ -249,7 +265,7 @@ export default function PortfolioGallery({ lang, t }) {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+                    <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
                       <span className="truncate text-[#CBDDD1]">{title}</span>
                       <span className="font-mono shrink-0 text-[#63A378]">{plateCode}</span>
                     </div>
@@ -259,15 +275,14 @@ export default function PortfolioGallery({ lang, t }) {
             </div>
           )}
 
-          {/* Palette Swatches Bar (Leaf Green, Sage, Black) */}
-          <div className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3" aria-hidden="true">
+          {/* Palette Swatches Bar */}
+          <div className="mt-6 grid grid-cols-3 gap-3" aria-hidden="true">
             <div className="h-10 rounded bg-[#457D58] sm:h-11" />
             <div className="h-10 rounded bg-[#CBDDD1] sm:h-11" />
             <div className="h-10 rounded border border-[#F4F7F4]/15 bg-[#0A0A0A] sm:h-11" />
           </div>
         </div>
 
-        {/* Category Meta Label below frame */}
         <div className="mt-6 flex items-center gap-3">
           <span className="h-9 w-1 bg-[#457D58]" aria-hidden="true" />
           <div>
@@ -281,7 +296,6 @@ export default function PortfolioGallery({ lang, t }) {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
       {lightboxIndex !== null && (
         <Lightbox
           photos={filteredPhotos}

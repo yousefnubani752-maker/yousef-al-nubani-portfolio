@@ -117,6 +117,7 @@ export const TRANSLATIONS = {
         emailLabel: 'Email Address',
         emailPlaceholder: 'you@example.com',
         shootTypeLabel: 'Shoot Type',
+        shootTypePlaceholder: 'Select shoot type...',
         shootTypes: {
           food: 'Food & Bakery',
           people: 'People & Portraits',
@@ -134,6 +135,7 @@ export const TRANSLATIONS = {
         errors: {
           name: 'Please enter your name.',
           email: 'Please enter a valid email address.',
+          shootType: 'Please select a shoot type.',
           message: 'Please share a few details about your shoot (at least 10 characters).',
           submit: 'Could not send right now. Please reach out directly via WhatsApp or email.',
         },
@@ -244,6 +246,7 @@ export const TRANSLATIONS = {
         emailLabel: 'البريد الإلكتروني',
         emailPlaceholder: 'you@example.com',
         shootTypeLabel: 'نوع التصوير',
+        shootTypePlaceholder: 'اختر نوع التصوير...',
         shootTypes: {
           food: 'طعام ومخبوزات',
           people: 'أشخاص وبورتريه',
@@ -260,6 +263,7 @@ export const TRANSLATIONS = {
         errors: {
           name: 'يرجى إدخال اسمك الكامل.',
           email: 'يرجى إدخال بريد إلكتروني صحيح.',
+          shootType: 'يرجى اختيار نوع التصوير.',
           message: 'يرجى كتابة نبذة قصيرة عن الجلسة (10 أحرف على الأقل).',
           submit: 'تعذّر الإرسال حالياً. يرجى التواصل مباشرة عبر واتساب أو البريد الإلكتروني.',
         },
