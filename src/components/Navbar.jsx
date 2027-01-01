@@ -42,17 +42,37 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
         aria-label="Primary"
         className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
+        {/* Brand: NUBANI VISUALS exact condensed poster wordmark (no side icon) */}
         <a
           href="#home"
           onClick={handleLinkClick}
-          className="group flex items-center gap-2.5 font-poster-sub text-lg tracking-wider text-[#F4F7F4] transition-colors hover:text-[#63A378] sm:text-xl"
+          dir="ltr"
+          aria-label="Nubani Visuals"
+          style={{ fontFamily: 'var(--font-display-en)' }}
+          className="inline-flex items-baseline gap-1.5 text-2xl font-medium uppercase tracking-[0.06em] text-[#F4F7F4] transition-colors hover:text-[#CBDDD1] sm:text-3xl"
         >
-          <img
-            src="./favicon.png"
-            alt="Nubani Visuals"
-            className="h-9 w-9 rounded-full border border-[#457D58]/60 bg-white object-cover shadow-sm transition-transform duration-200 group-hover:scale-105"
-          />
-          <span>{t.brand.name}</span>
+          <span>
+            N
+            <span className="relative inline-block pb-[3px]">
+              U
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[#457D58]"
+              />
+            </span>
+            BANI
+          </span>
+          <span>
+            VIS
+            <span className="relative inline-block pb-[3px]">
+              U
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-[#457D58]"
+              />
+            </span>
+            ALS
+          </span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">
