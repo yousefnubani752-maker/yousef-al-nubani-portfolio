@@ -34,7 +34,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled || menuOpen
-          ? 'bg-[#CBDDD1]/95 backdrop-blur-md border-b border-[#262626]/10'
+          ? 'bg-[#CBDDD1]/95 backdrop-blur-md border-b border-[#141414]/15'
           : 'bg-[#CBDDD1]/85 backdrop-blur-sm'
       }`}
     >
@@ -42,16 +42,14 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
         aria-label="Primary"
         className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        {/* Brand (Compact editorial wordmark) */}
         <a
           href="#home"
           onClick={handleLinkClick}
-          className="font-poster-sub text-lg tracking-wider text-[#262626] transition-colors hover:text-[#457D58] sm:text-xl"
+          className="font-poster-sub text-lg tracking-wider text-[#141414] transition-colors hover:text-[#457D58] sm:text-xl"
         >
           {t.brand.name}
         </a>
 
-        {/* Desktop Centered Pill Nav */}
         <div className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -63,7 +61,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
                 className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-[#457D58] text-[#F4F7F4] font-semibold'
-                    : 'text-[#262626]/80 hover:bg-[#457D58]/10 hover:text-[#262626]'
+                    : 'text-[#141414]/85 hover:bg-[#141414]/10 hover:text-[#141414]'
                 }`}
               >
                 {item.label}
@@ -72,19 +70,18 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
           })}
         </div>
 
-        {/* Right Controls: Language Toggle + Mobile Menu */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onToggleLang}
             aria-label={t.nav.langToggleAria}
-            className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#457D58]/40 bg-[#F4F7F4]/70 px-3.5 py-1.5 text-xs font-medium text-[#262626] transition-colors hover:border-[#457D58] hover:bg-[#F4F7F4] cursor-pointer"
+            className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#141414] bg-[#141414] px-3.5 py-1.5 text-xs font-medium text-[#CBDDD1] transition-colors hover:border-[#457D58] cursor-pointer"
           >
-            <span className={lang === 'en' ? 'font-bold text-[#457D58]' : 'text-[#262626]/60'}>
+            <span className={lang === 'en' ? 'font-bold text-[#63A378]' : 'text-[#CBDDD1]/65'}>
               EN
             </span>
-            <span className="text-[#262626]/25">|</span>
-            <span className={lang === 'ar' ? 'font-bold text-[#457D58]' : 'text-[#262626]/60'}>
+            <span className="text-[#CBDDD1]/30">|</span>
+            <span className={lang === 'ar' ? 'font-bold text-[#63A378]' : 'text-[#CBDDD1]/65'}>
               عربي
             </span>
           </button>
@@ -94,16 +91,15 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={menuOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#457D58]/40 bg-[#F4F7F4]/70 text-[#262626] transition-colors hover:border-[#457D58] md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#141414] bg-[#141414] text-[#F4F7F4] transition-colors hover:border-[#457D58] md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="border-t border-[#262626]/10 bg-[#CBDDD1] px-5 pb-8 pt-4 md:hidden">
+        <div className="border-t border-[#141414]/15 bg-[#CBDDD1] px-5 pb-8 pt-4 md:hidden">
           <div className="flex flex-col space-y-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -115,7 +111,7 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
                   className={`rounded-full px-5 py-3 text-base font-medium transition-colors ${
                     isActive
                       ? 'bg-[#457D58] text-[#F4F7F4] font-semibold'
-                      : 'text-[#262626] hover:bg-[#457D58]/10'
+                      : 'text-[#141414] hover:bg-[#141414]/10'
                   }`}
                 >
                   {item.label}

@@ -131,7 +131,7 @@ export default function Lightbox({
             key={photo.id}
             src={photo.imageUrl}
             alt={title}
-            className="max-h-[70vh] w-auto max-w-full border-4 border-[#F4F7F4] object-contain shadow-2xl"
+            className="max-h-[70vh] w-auto max-w-full rounded-lg border-2 border-[#457D58]/70 object-contain shadow-2xl"
           />
         </figure>
 

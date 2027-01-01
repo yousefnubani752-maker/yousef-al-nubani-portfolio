@@ -7,6 +7,7 @@ import WhyMeSection from './components/WhyMeSection';
 import PortfolioGallery from './components/PortfolioGallery';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import CameraCursor from './components/CameraCursor';
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -74,7 +75,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#CBDDD1] text-[#262626]">
+    <div className="min-h-screen bg-[#CBDDD1] text-[#141414]">
+      <CameraCursor />
       <Navbar
         lang={lang}
         onToggleLang={toggleLanguage}

@@ -2,14 +2,16 @@
 
 :root {
   --bg-sage: #CBDDD1;
-  --bg-sage-soft: #D7E5DC;
+  --bg-sage-soft: #BFD4C6;
   --accent-leaf: #457D58;
   --accent-leaf-dark: #366546;
-  --text-charcoal: #262626;
-  --text-muted: #4A544D;
+  --accent-leaf-light: #63A378;
+  --surface-black: #141414;
+  --surface-black-elevated: #1D1D1D;
+  --border-dark: rgba(244, 247, 244, 0.14);
+  --text-charcoal: #141414;
+  --text-on-dark: #F4F7F4;
   --text-on-green: #F4F7F4;
-  --surface-light: #F4F7F4;
-  --border-subtle: rgba(38, 38, 38, 0.14);
 
   --font-display-en: "Big Shoulders Display", system-ui, sans-serif;
   --font-sub-en: "Bebas Neue", system-ui, sans-serif;
@@ -17,6 +19,7 @@
 
   --font-display-ar: "Reem Kufi", system-ui, sans-serif;
   --font-body-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -45,12 +48,20 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(69, 125, 88, 0.45);
+    background: rgba(20, 20, 20, 0.4);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
     background: var(--accent-leaf);
+  }
+}
+
+/* Custom Camera Cursor on desktop mouse devices */
+@media (hover: hover) and (pointer: fine) {
+  html.camera-cursor-active,
+  html.camera-cursor-active * {
+    cursor: none !important;
   }
 }
 
@@ -88,7 +99,7 @@ html[dir="rtl"] .font-poster-sub {
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeUp 0.55s var(--ease-cinematic) forwards;
 }
 
 @keyframes modalIn {
@@ -104,6 +115,152 @@ html[dir="rtl"] .font-poster-sub {
 
 .animate-modal-in {
   animation: modalIn 0.2s ease-out forwards;
+}
+
+/* =========================================================
+   SNAP A PHOTO — MECHANICAL LENS SHUTTER ANIMATIONS
+   ========================================================= */
+
+@keyframes lensBlackout {
+  0% { opacity: 0; }
+  32% { opacity: 0.35; }
+  40% { opacity: 0.96; }
+  50% { opacity: 0.96; }
+  72% { opacity: 0.18; }
+  100% { opacity: 0; }
+}
+
+@keyframes lensBladeTop {
+  0% { transform: translateY(-102%); }
+  38% { transform: translateY(0%); }
+  50% { transform: translateY(0%); }
+  100% { transform: translateY(-102%); }
+}
+
+@keyframes lensBladeBottom {
+  0% { transform: translateY(102%); }
+  38% { transform: translateY(0%); }
+  50% { transform: translateY(0%); }
+  100% { transform: translateY(102%); }
+}
+
+@keyframes lensIrisCloseOpen {
+  0% { transform: scale(2.4) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  38% { transform: scale(0.02) rotate(55deg); opacity: 1; }
+  50% { transform: scale(0.02) rotate(62deg); opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: scale(2.4) rotate(120deg); opacity: 0; }
+}
+
+@keyframes shutterFlash {
+  0% { opacity: 0; }
+  42% { opacity: 0; }
+  52% { opacity: 0.42; }
+  100% { opacity: 0; }
+}
+
+@keyframes cameraRecoil {
+  0% { transform: scale(1); }
+  38% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shutterRingPulse {
+  0% { transform: scale(0.85); opacity: 0.95; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes apertureSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  44% { transform: rotate(120deg) scale(0.85); }
+  100% { transform: rotate(240deg) scale(1); }
+}
+
+@keyframes capturedBadge {
+  0% { opacity: 0; transform: translateY(6px); }
+  48% { opacity: 0; transform: translateY(6px); }
+  62% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes irisOpen {
+  0% { clip-path: circle(8% at 50% 50%); opacity: 0.35; }
+  100% { clip-path: circle(100% at 50% 50%); opacity: 1; }
+}
+
+.fullscreen-blackout { animation: lensBlackout 0.78s var(--ease-cinematic) forwards; }
+.fullscreen-blade-top { animation: lensBladeTop 0.78s var(--ease-cinematic) forwards; }
+.fullscreen-blade-bottom { animation: lensBladeBottom 0.78s var(--ease-cinematic) forwards; }
+.fullscreen-iris-ring { animation: lensIrisCloseOpen 0.78s var(--ease-cinematic) forwards; }
+.shutter-flash { animation: shutterFlash 0.78s var(--ease-cinematic) forwards; }
+.camera-recoil { animation: cameraRecoil 0.62s var(--ease-cinematic) forwards; }
+.shutter-ring-pulse { animation: shutterRingPulse 0.68s var(--ease-cinematic) forwards; }
+.aperture-spin { animation: apertureSpin 0.75s var(--ease-cinematic) forwards; }
+.captured-badge { animation: capturedBadge 1.45s var(--ease-cinematic) forwards; }
+.iris-reveal { animation: irisOpen 0.72s var(--ease-cinematic) forwards; }
+
+/* =========================================================
+   3D TILT EXHIBITION MASONRY GALLERY (from v2)
+   ========================================================= */
+
+.gallery-masonry {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .gallery-masonry {
+    column-count: 2;
+    column-gap: 1.4rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .gallery-masonry {
+    column-count: 3;
+    column-gap: 1.6rem;
+  }
+}
+
+.gallery-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.4rem;
+}
+
+@media (min-width: 64rem) {
+  .gallery-masonry-item {
+    margin-bottom: 1.6rem;
+  }
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-cinematic), box-shadow 0.35s var(--ease-cinematic);
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.65);
+}
+
+.tilt-sheen {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tilt-card:hover .tilt-sheen {
+  opacity: 1;
+}
+
+.tilt-card img {
+  transition: transform 0.65s var(--ease-cinematic), filter 0.5s ease;
+}
+
+.tilt-card:hover img {
+  transform: scale(1.04);
 }
 
 /* Respect user motion preferences */
