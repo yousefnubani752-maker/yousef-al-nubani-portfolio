@@ -45,9 +45,14 @@ export default function Navbar({ lang, onToggleLang, t, activeSection }) {
         <a
           href="#home"
           onClick={handleLinkClick}
-          className="font-poster-sub text-lg tracking-wider text-[#F4F7F4] transition-colors hover:text-[#63A378] sm:text-xl"
+          className="group flex items-center gap-2.5 font-poster-sub text-lg tracking-wider text-[#F4F7F4] transition-colors hover:text-[#63A378] sm:text-xl"
         >
-          {t.brand.name}
+          <img
+            src="./favicon.png"
+            alt="Nubani Visuals"
+            className="h-9 w-9 rounded-full border border-[#457D58]/60 bg-white object-cover shadow-sm transition-transform duration-200 group-hover:scale-105"
+          />
+          <span>{t.brand.name}</span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">
